@@ -1,0 +1,10 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg17
+    ports: ["5432:5432"]
+    environment: 
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Database password is required}
+      POSTGRES_DB: satellite_tracker_db
+      POSTGRES_USER: ${POSTGRES_USER:?User is required}
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes: {pgdata: {}}

@@ -1,0 +1,16 @@
+### Earlier
+- created the project and just wrote a rust script that would ping CelesTrak
+- wrote a docker-compose to create a postgres database
+- wrote initial migrations to store cache
+
+### Sun Nov 29
+- Wrote the method to fetch the CelesTrak data for given NORAD ID, or grab from
+    cache
+- Tested in main with the ISS
+- Timescale database will store the rows constantly
+
+### Next Up
+- Write unit tests for this method
+- Consider how this will scale up
+- Figure out what to do with that data to propagate it and predict location
+- Use a logger instead of println
