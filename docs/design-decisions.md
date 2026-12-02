@@ -9,6 +9,9 @@
 - Tested in main with the ISS
 - Timescale database will store the rows constantly
 
+### Tue Dec 1
+- Refactored single fetch method to make is_fresh unit
+
 ### Next Up
 - Write unit tests for this method
 - Consider how this will scale up

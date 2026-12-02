@@ -30,7 +30,7 @@ async fn get_elements(
     .await?;
 
     if let Some(row) = cached
-        && Utc::now() - row.fetched_at < TimeDelta::hours(2)
+        && is_fresh(row.fetched_at, Utc::now())
     {
         println!("Cache is recent. Using that data...");
         return Ok(serde_json::from_value(row.raw_json)?);
@@ -62,6 +62,10 @@ async fn get_elements(
     .await?;
 
     Ok(elements)
+}
+
+fn is_fresh(fetched_at: DateTime<Utc>, now: DateTime<Utc>) -> bool {
+    now - fetched_at < TimeDelta::hours(2)
 }
 
 #[tokio::main]
