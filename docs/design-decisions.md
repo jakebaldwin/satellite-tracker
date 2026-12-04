@@ -10,7 +10,10 @@
 - Timescale database will store the rows constantly
 
 ### Tue Dec 1
-- Refactored single fetch method to make is_fresh unit
+- Refactored single fetch method to make is_fresh a unit
+
+### Fri Dec 4
+- Add unit test to is_fresh
 
 ### Next Up
 - Write unit tests for this method

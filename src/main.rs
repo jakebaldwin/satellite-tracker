@@ -6,6 +6,7 @@ use sqlx::{FromRow, PgPool};
 use std::env;
 
 const ISS_NORAD_ID: i32 = 25544;
+const CACHE_TTL: TimeDelta = TimeDelta::hours(2);
 
 #[derive(Debug, FromRow)]
 pub struct ElementsCachedRow {
@@ -65,7 +66,7 @@ async fn get_elements(
 }
 
 fn is_fresh(fetched_at: DateTime<Utc>, now: DateTime<Utc>) -> bool {
-    now - fetched_at < TimeDelta::hours(2)
+    now - fetched_at < CACHE_TTL
 }
 
 #[tokio::main]
@@ -92,4 +93,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rstest::rstest;
+
+    #[rstest]
+    #[case(TimeDelta::seconds(1), true)]
+    #[case(CACHE_TTL - TimeDelta::seconds(1), true)]
+    #[case(CACHE_TTL, false)]
+    #[case(CACHE_TTL + TimeDelta::seconds(1), false)]
+    fn is_fresh_when_fresh(#[case] delta: TimeDelta, #[case] fresh: bool) {
+        let now: DateTime<Utc> = Utc::now();
+        let fetched_at: DateTime<Utc> = now - delta;
+
+        assert_eq!(fresh, is_fresh(fetched_at, now));
+    }
 }
