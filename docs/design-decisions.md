@@ -15,8 +15,14 @@
 ### Fri Dec 4
 - Add unit test to is_fresh
 
+### Wed Dec 16
+- Made lib.rs and elements.rs to hold fetch/db caching methods, cleared out main
+- Created parse_single to isolate parsing of json to Vec<Elements>
+
 ### Next Up
 - Write unit tests for this method
 - Consider how this will scale up
 - Figure out what to do with that data to propagate it and predict location
 - Use a logger instead of println
+
+
