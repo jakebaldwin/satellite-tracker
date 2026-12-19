@@ -19,10 +19,18 @@
 - Made lib.rs and elements.rs to hold fetch/db caching methods, cleared out main
 - Created parse_single to isolate parsing of json to Vec<Elements>
 
+### Fri Dec 18
+- Stubbed out propagation.rs and the method to determine orbital position given
+a time and element
+
+### Sat Dec 19
+- Cleaned up propagation.rs, wrote unit tests
+- Stubbed out frames.rs to convert from TEME ECI to ECEF. 
+
 ### Next Up
 - Write unit tests for this method
 - Consider how this will scale up
-- Figure out what to do with that data to propagate it and predict location
 - Use a logger instead of println
+- Create pods for ingest service, visualizer front end service, backend service
 
 

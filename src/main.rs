@@ -1,5 +1,7 @@
 use satellite_tracker::elements::ISS_NORAD_ID;
 use satellite_tracker::elements::get_elements;
+use satellite_tracker::frames::teme_to_ecef;
+use satellite_tracker::propagation::propagate_position;
 use sgp4::Elements;
 use sqlx::PgPool;
 use sqlx::postgres::PgPoolOptions;
@@ -25,6 +27,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "Celestrak data for NORAD ID: {} has right ascension: {}",
         ISS_NORAD_ID, element.right_ascension
     );
+
+    println!("Now starting test of propagation");
+
+    let teme_coordinates = propagate_position(element, "2026-12-18T12:00:00Z".parse().unwrap());
+
+    //let ecef_coordinates = teme_to_ecef(teme_coordinates);
 
     Ok(())
 }
