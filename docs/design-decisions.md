@@ -27,6 +27,16 @@ a time and element
 - Cleaned up propagation.rs, wrote unit tests
 - Stubbed out frames.rs to convert from TEME ECI to ECEF. 
 
+### Sun Dec 20 & Mon Dec 21
+- Started implementing frames.rs to convert TEME ECI to ECEF. 
+- Realized that spg4 approximations are only good up to 1km of error. The way
+to correct that is to pull more data from celestrak regarding the earths 
+orientation. For now, we add optional parameters to give us the higher accuracy 
+once we pass the eop parameters. Caller will be updated later
+- added nalgebra so I don't have to rewrite linear algebra libraries
+- defined structs for ECEF and TEME ECI so we can enforce proper vectors types 
+are being passed
+
 ### Next Up
 - Write unit tests for this method
 - Consider how this will scale up
