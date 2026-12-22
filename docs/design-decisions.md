@@ -37,8 +37,10 @@ once we pass the eop parameters. Caller will be updated later
 - defined structs for ECEF and TEME ECI so we can enforce proper vectors types 
 are being passed
 
+### Tue Dec 22
+- Created integration test iss_pipeline.rs
+
 ### Next Up
-- Write unit tests for this method
 - Consider how this will scale up
 - Use a logger instead of println
 - Create pods for ingest service, visualizer front end service, backend service

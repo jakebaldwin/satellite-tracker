@@ -1,3 +1,4 @@
+use chrono::Utc;
 use nalgebra::Vector3;
 use satellite_tracker::elements::ISS_NORAD_ID;
 use satellite_tracker::elements::get_elements;
@@ -26,18 +27,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("Fetching the ISS latest location now...");
     let element: Elements = get_elements(&pool, ISS_NORAD_ID).await?;
 
-    println!(
-        "Celestrak data for NORAD ID: {} has right ascension: {}",
-        ISS_NORAD_ID, element.right_ascension
-    );
-
-    println!("Now starting test of propagation");
-
-    let utc = element.datetime.and_utc();
+    println!("Propagating the ISS data to current time");
+    let utc = Utc::now();
 
     let teme_prediction = propagate_position(element, utc)?;
 
-    // until we pull real eop from CelesTrak use default
     let eop = EarthOrientationParameters::default();
 
     let teme = TemePosition(Vector3::new(
@@ -46,10 +40,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         teme_prediction.position[2],
     ));
 
+    println!("Converting current propgagated prediction TEME (ECI) to ECEF");
     let ecef = teme_position_to_ecef(utc, teme, eop);
 
     println!(
-        "The ECEF output of the ISS at the last pull was: ({}, {}, {})",
+        "The predicted ECEF output of the ISS at current time is: ({}, {}, {})",
         ecef.0[0], ecef.0[1], ecef.0[2],
     );
 
