@@ -2,6 +2,7 @@
 
 use chrono::{DateTime, Utc};
 use nalgebra::{Matrix3, Vector3};
+use serde::Serialize;
 use std::f64::consts::TAU;
 
 pub const SECONDS_PER_DAY: f64 = 86400.0;
@@ -25,7 +26,7 @@ pub struct EarthOrientationParameters {
 pub struct TemePosition(pub Vector3<f64>);
 
 /// ECEF Position in kilometers
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct EcefPosition(pub Vector3<f64>);
 
 /// converts a UTC datetime object to a Julian Date

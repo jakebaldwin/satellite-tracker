@@ -3,7 +3,7 @@ use sgp4::{Constants, Elements, MinutesSinceEpoch, Prediction};
 
 // Determine the TEME ECI coordinates of a satellite at query time given its Element
 pub fn propagate_position(
-    element: Elements,
+    element: &Elements,
     query_time: DateTime<Utc>,
 ) -> Result<Prediction, Box<dyn std::error::Error>> {
     // compute minutes since epoch
@@ -11,7 +11,7 @@ pub fn propagate_position(
         (query_time - element.datetime.and_utc()).num_milliseconds() as f64 / 60_000.0,
     );
 
-    let constants = Constants::from_elements(&element)?;
+    let constants = Constants::from_elements(element)?;
     let prediction = constants.propagate(minutes_since_epoch)?;
 
     println!(
@@ -41,7 +41,7 @@ mod tests {
         let l2 = b"2 25544  51.6461 221.2784 0001413  89.1723 280.4612 15.49507896236008";
         let element = sgp4::Elements::from_tle(Some("TEST SAT".into()), l1, l2).unwrap();
 
-        let prediction = propagate_position(element, query_time.parse().unwrap()).unwrap();
+        let prediction = propagate_position(&element, query_time.parse().unwrap()).unwrap();
 
         let actual = [
             prediction.position[0],
