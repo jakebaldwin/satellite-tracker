@@ -46,8 +46,12 @@ to more easier down the line.
 ### Wed Dec 23
 - Created the frontend visualization tool. Hooked it up to the rust server.
 - Created Earth.
+- Hooked up to trajectory backend, swapped it to return TEME instead of ECEF,
+since ECEF cannot be used for accurate rendering
+- Got the ISS current position + future position in orbit rendered
 
 ### Next Up
+- Get earth rendering land more realistically so we can see where the ISS is over
 - Consider how this will scale up
 - Use a logger instead of println
 - Create pods for ingest service, visualizer front end service, backend service
