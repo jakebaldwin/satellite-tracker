@@ -8,10 +8,7 @@ use chrono::{DateTime, TimeDelta, Utc};
 use nalgebra::Vector3;
 use satellite_tracker::elements::ISS_NORAD_ID;
 use satellite_tracker::elements::get_elements;
-use satellite_tracker::frames::EarthOrientationParameters;
-use satellite_tracker::frames::EcefPosition;
 use satellite_tracker::frames::TemePosition;
-use satellite_tracker::frames::teme_position_to_ecef;
 use satellite_tracker::propagation::propagate_position;
 use serde::Serialize;
 use sgp4::Elements;
@@ -21,7 +18,7 @@ use std::env;
 
 #[derive(Serialize)]
 struct TrajectoryPoint {
-    ecef: EcefPosition,
+    position_km: TemePosition,
     timestamp: DateTime<Utc>,
 }
 
@@ -29,6 +26,7 @@ struct TrajectoryPoint {
 struct TrajectoryResponse {
     norad_id: i32,
     trajectory_points: Vec<TrajectoryPoint>,
+    frame: String,
 }
 
 fn satellite_routes() -> Router<PgPool> {
@@ -47,10 +45,10 @@ async fn get_trajectory(
     let start = Utc::now();
 
     let timestamps = (0..=95).map(|minute| start + TimeDelta::minutes(minute));
-    let eop = EarthOrientationParameters::default();
     let mut response = TrajectoryResponse {
         norad_id,
         trajectory_points: Vec::new(),
+        frame: String::from("TEME"),
     };
 
     for timestamp in timestamps {
@@ -63,10 +61,10 @@ async fn get_trajectory(
             teme_prediction.position[2],
         ));
 
-        println!("Converting current propgagated prediction TEME (ECI) to ECEF");
-        let ecef = teme_position_to_ecef(timestamp, teme, eop);
-
-        let tp = TrajectoryPoint { ecef, timestamp };
+        let tp = TrajectoryPoint {
+            position_km: teme,
+            timestamp,
+        };
         response.trajectory_points.push(tp);
     }
 

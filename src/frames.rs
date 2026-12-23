@@ -22,7 +22,7 @@ pub struct EarthOrientationParameters {
 }
 
 /// TEME True Equator Mean Equinox (ECI) Position in kilometers
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct TemePosition(pub Vector3<f64>);
 
 /// ECEF Position in kilometers
