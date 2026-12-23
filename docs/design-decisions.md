@@ -39,6 +39,13 @@ are being passed
 
 ### Tue Dec 22
 - Created integration test iss_pipeline.rs
+- Converted main.rs into a server with axum, created health endpoint and
+get trajectory endpoint. I made it generic for norad_ids so we can expand
+to more easier down the line.
+
+### Wed Dec 23
+- Created the frontend visualization tool. Hooked it up to the rust server.
+- Created Earth.
 
 ### Next Up
 - Consider how this will scale up
